@@ -1,10 +1,10 @@
 npx wrangler login
 
-npx wrangler d1 create tokens
+npx wrangler d1 create tesla_sentry_state
 
-npx wrangler d1 execute tokens --remote --file=./tokens-schema.sql
+npx wrangler d1 execute tesla_sentry_state --remote --file=./tokens-schema.sql
 
-npx wrangler d1 execute tokens --remote --command="SELECT access_token FROM tokens;"
+npx wrangler d1 execute tesla_sentry_state --remote --command="SELECT access_token FROM tokens;"
 
 export TESLA_ACCESS_TOKEN=""
 
@@ -37,9 +37,6 @@ curl -k -X POST "https://localhost:4443/api/1/vehicles/fleet_telemetry_config" \
       }
     }
   }'
-
-/* replace ? with your Cloudflare Worker hostname */
-npx wscat -c wss://?
 
 curl --request DELETE \
   --url "https://localhost:4443/api/1/vehicles/$VIN/fleet_telemetry_config" \

@@ -1,8 +1,8 @@
-import htmlPage from "./dashboard.html";
+//import htmlPage from "./dashboard.html";
 
 
 async function saveTokens(data, env) {
-  const result = await env.tokens.prepare(`
+  const result = await env.DB.prepare(`
     INSERT OR REPLACE INTO tokens (
       id,
       access_token,
@@ -16,11 +16,12 @@ async function saveTokens(data, env) {
     Date.now() + (data.expires_in * 1000)
   ).run();
 
-  console.log("D1 tokens insert result:", result.success);
+  console.log("D1 saveTokens() insert result:", result.success);
 }
 
+/*
 async function saveStatus(isLocked, sentryOn, battery, env) {
-  const result = await env.status.prepare(`
+  const result = await env.DB.prepare(`
     INSERT OR REPLACE INTO status (
       id,
       updated_at,
@@ -36,8 +37,9 @@ async function saveStatus(isLocked, sentryOn, battery, env) {
     battery
   ).run();
 
-  console.log("D1 status insert result:", result.success);
+  console.log("D1 saveStatus() insert result:", result.success);
 }
+*/
 
 export default {
   async fetch(request, env) {
@@ -111,7 +113,7 @@ export default {
         return new Response("Unauthorized", { status: 401 });
       }
 
-      const { results } = await env.tokens.prepare(
+      const { results } = await env.DB.prepare(
         "SELECT access_token, refresh_token, expires_at FROM tokens WHERE id = 1"
       ).all();
       if (!results || results.length === 0) {
@@ -173,17 +175,21 @@ export default {
       const battery = vehicleData.response.charge_state.battery_level;
 
       console.log(`Car Sync Complete. Locked: ${isLocked}, Sentry: ${sentryOn}, Battery: ${battery}%`);
+
+      /*
       try {
         await saveStatus(isLocked, sentryOn, battery, env);
       } catch (error) {
         console.error("Error saving status:", error);
       }
+      */
 
       return new Response(JSON.stringify({ success: true, isLocked, sentryOn, battery }), {
         headers: { "Content-Type": "application/json" }
       });
     }
 
+    /*
     if (url.pathname === "/dashboard") {
       return new Response(htmlPage, {
         headers: { "Content-Type": "text/html; charset=utf-8" }
@@ -191,7 +197,7 @@ export default {
     }
 
     if (url.pathname === "/dashboard/data") {
-      const { results } = await env.status.prepare(
+      const { results } = await env.DB.prepare(
         "SELECT updated_at, isLocked, sentryOn, battery FROM status WHERE id = 1"
       ).all();
       if (!results || results.length === 0) {
@@ -208,6 +214,7 @@ export default {
         headers: { "Content-Type": "application/json" }
       });
     }
+    */
 
     return new Response("Not Found", {
       status: 404,

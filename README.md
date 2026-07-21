@@ -51,7 +51,7 @@ Initially I wanted to try setting up Tesla Fleet Telemetry with Discord Webhooks
 Node v24+
 ```
 git clone https://github.com/trumanjchan/tesla-sentry-state.git
-npm install
+npm i
 npx wrangler login
 ```
 
