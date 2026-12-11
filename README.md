@@ -7,6 +7,8 @@ In Tesla vehicles, a Home location can be saved on the touchscreen. There is a s
 
 Initially I wanted to try setting up Tesla Fleet Telemetry with Discord Webhooks which would broadcast state changes instantly while keeping API calls low. I got very close but ultimately was not able to figure out how to configure Fleet Telemetry properly (config was set properly but synced:false and there were telemetry errors such as bad handshake). Still event-based, I ended up going with Fleet API since it was already set up and worked fine, and iOS Shortcuts for sending notifications to my phone. The Shortcuts automation detects when the bluetooth connection with my car disconnects, and sends a GET request on the /trigger-sync endpoint.
 
+[Watch Real-World Usage](https://www.youtube.com/shorts/DqbdzawpTuU)
+
 ## App Workflow
 1. Navigate to /auth endpoint. Successful callback generates new auth tokens and updates the row in D1 tokens table.
 2. Get in car and drive. If already set up, bluetooth connection with Tesla vehicle automatically starts.
